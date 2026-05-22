@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Access Denied
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="/css/main.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/css/components.css"
+  >
+
+</head>
+
+<body>
+
+<div class="main">
+
+  <div class="container">
+
+    <div class="results-page">
+
+      <div class="results-panel">
+
+        <div class="flag-box">
+
+          <strong>
+            Analyst Session Validation Failed
+          </strong>
+
+          <p>
+
+            Missing required analyst runtime session.
+
+          </p>
+
+        </div>
+
+        <div
+          class="debug-panel"
+          style="margin-top: 2rem;"
+        >
+
+          <h3>
+            Runtime Validation Gateway
+          </h3>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Required Header
+            </strong>
+
+            <p>
+              X-Analyst-Session
+            </p>
+
+          </div>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Validation Source
+            </strong>
+
+            <p>
+              Runtime Session Object
+            </p>
+
+          </div>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Analyst Runtime Object
+            </strong>
+
+            <p>
+              window.reportingConfig
+            </p>
+
+          </div>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Analyst Diagnostic
+            </strong>
+
+            <p>
+              console.log(reportingConfig.sessionKey)
+            </p>
+
+          </div>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Expected Validation Format
+            </strong>
+
+            <p>
+              GET /reflected/internal/reporting/v2?key=SESSION_KEY
+            </p>
+
+          </div>
+
+          <div class="debug-panel__section">
+
+            <strong>
+              Status
+            </strong>
+
+            <p>
+              Session Key Missing
+            </p>
+
+          </div>
+
+        </div>
+
+        <div style="margin-top: 2rem;">
+
+          <a
+            href="/reflected"
+            class="btn btn--secondary"
+          >
+            Return to Analytics Portal
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

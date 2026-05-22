@@ -1,26 +1,311 @@
-<%- include('../layout/header') %>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ShopSphere Internal</title>
+
+  <link
+    rel="stylesheet"
+    href="/css/main.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/css/components.css"
+  >
+
+</head>
+
+<body>
+
 <div class="container">
-  <div class="lab-banner lab-banner--reflected">
-    <span class="lab-banner__id">Lab 1.1</span>
-    <h1 class="lab-banner__title">Reflected XSS — ShopSphere</h1>
-    <p class="lab-banner__desc">The search query is reflected into the HTML response without encoding.</p>
-  </div>
-  <div class="app-frame">
-    <div class="shopfront">
-      <h2>🛍️ ShopSphere Product Search</h2>
-      <p>Search our internal product catalogue:</p>
-      <form action="/reflected/search" method="GET" class="search-form">
-        <input type="text" name="q" class="search-input" placeholder="Search products..." autofocus>
-        <button type="submit" class="btn btn--primary">Search</button>
-      </form>
+
+  <div class="internal-navbar">
+
+    <div class="internal-navbar__left">
+
+      <div class="internal-navbar__logo">
+        ShopSphere
+      </div>
+
+      <div class="internal-navbar__divider"></div>
+
+      <div class="internal-navbar__section">
+        Internal Analytics Console
+      </div>
+
     </div>
+
+    <div class="internal-navbar__right">
+
+      <div class="internal-navbar__status">
+        ● Operational
+      </div>
+
+      <a
+        href="/"
+        class="internal-navbar__exit"
+      >
+        Exit Scenario
+      </a>
+
+    </div>
+
   </div>
-  <div class="info-panel">
-    <h3>🎯 Objective</h3>
-    <p>Inject a JavaScript payload via the search bar that executes in the browser.</p>
-    <h3>💡 Try these payloads</h3>
-    <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br>
-    <code>&lt;img src=x onerror=alert(document.cookie)&gt;</code>
+
+  <div class="lab-shell">
+
+    <div class="app-frame">
+
+      <div class="search-hero">
+
+        <div class="search-hero__header">
+
+          <div>
+
+            <div class="search-hero__eyebrow">
+              Inventory Operations
+            </div>
+
+            <h1 class="search-hero__title">
+              Search Inventory
+            </h1>
+
+            <p class="search-hero__description">
+
+              Search products, suppliers, procurement
+              assets, and internal analytics reports.
+
+            </p>
+
+          </div>
+
+          <div class="search-hero__meta">
+
+            <div class="search-meta-card">
+
+              <div class="search-meta-card__label">
+                Active Nodes
+              </div>
+
+              <div class="search-meta-card__value">
+                12
+              </div>
+
+            </div>
+
+            <div class="search-meta-card">
+
+              <div class="search-meta-card__label">
+                Inventory
+              </div>
+
+              <div class="search-meta-card__value">
+                1,284
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <form
+          action="/reflected/search"
+          method="GET"
+          class="smart-search"
+        >
+
+          <input
+            type="text"
+            name="product"
+            class="smart-search__input"
+            placeholder="Search inventory, suppliers, devices..."
+            autocomplete="off"
+          >
+
+          <button
+            type="submit"
+            class="btn btn--primary"
+          >
+            Search
+          </button>
+
+        </form>
+
+        <details class="advanced-filters">
+
+          <summary>
+            Advanced Filters
+          </summary>
+
+          <div class="advanced-filters__content">
+
+            <div class="form-group">
+
+              <label>
+                SKU
+              </label>
+
+              <input
+                type="text"
+                name="sku"
+                class="search-input"
+                placeholder="Internal inventory ID"
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Category
+              </label>
+
+              <select
+                name="category"
+                class="search-input"
+              >
+
+                <option value="">
+                  All Categories
+                </option>
+
+                <option>
+                  Electronics
+                </option>
+
+                <option>
+                  Gaming
+                </option>
+
+                <option>
+                  Office
+                </option>
+
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Minimum Price
+              </label>
+
+              <input
+                type="number"
+                name="minPrice"
+                class="search-input"
+                placeholder="0"
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Maximum Price
+              </label>
+
+              <input
+                type="number"
+                name="maxPrice"
+                class="search-input"
+                placeholder="500"
+              >
+
+            </div>
+
+          </div>
+
+        </details>
+
+      </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="widget">
+
+        <div class="widget__header">
+
+          <h3>
+            Trending Inventory
+          </h3>
+
+          <span class="widget__badge">
+            Live
+          </span>
+
+        </div>
+
+        <div class="product-grid">
+
+          <% products.slice(0,4).forEach(function(item) { %>
+
+            <div class="product-card">
+
+              <div class="product-card__name">
+                <%= item.name %>
+              </div>
+
+              <div class="product-card__price">
+                $<%= item.price %>
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+
+      </div>
+
+      <div class="widget">
+
+        <div class="widget__header">
+
+          <h3>
+            Recent Analyst Activity
+          </h3>
+
+          <span class="widget__badge">
+            Internal
+          </span>
+
+        </div>
+
+        <div class="recent-tags">
+
+          <% recentSearches.forEach(function(search) { %>
+
+            <span class="tag">
+              <%= search %>
+            </span>
+
+          <% }) %>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
+
 </div>
-<%- include('../layout/footer') %>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

@@ -1,70 +1,179 @@
-<%- include('../layout/header') %>
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="container">
+<head>
 
-  <div class="lab-banner lab-banner--reflected">
-    <span class="lab-banner__id">Lab 1.1</span>
-    <h1 class="lab-banner__title">Reflected XSS — Search Results</h1>
-  </div>
+  <meta charset="UTF-8">
 
-  <div class="app-frame">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-    <div class="shopfront">
+  <title>
+    Inventory Analytics
+  </title>
 
-      <h2>🛍️ ShopSphere</h2>
+  <link
+    rel="stylesheet"
+    href="/css/main.css"
+  >
 
-      <!--
-        INTENTIONALLY VULNERABLE OUTPUT
-        Using <%- %> renders raw HTML directly into the response.
-        This is intentionally unsafe for educational purposes.
-      -->
+  <link
+    rel="stylesheet"
+    href="/css/components.css"
+  >
 
-      <p class="search-results__query">
-        Search results for:
-        <strong><%- searchQuery %></strong>
-      </p>
+</head>
 
-      <% if (results && results.length > 0) { %>
+<body>
+
+<script src="/js/main.js"></script>
+
+<div class="main">
+
+  <div class="container">
+
+    <div class="results-page">
+
+      <div class="results-topbar">
+
+        <a
+          href="/reflected"
+          class="btn btn--secondary btn--sm"
+        >
+          ← Back
+        </a>
+
+        <div class="results-topbar__status">
+
+          Analytics Engine:
+          <span>
+            Operational
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="results-panel">
+
+        <div class="results-header">
+
+          <div>
+
+            <h1 class="results-title">
+              Inventory Analytics
+            </h1>
+
+            <p class="results-query">
+
+              Analytics generated for query:
+
+              <span class="query-highlight">
+
+                <!-- INTENTIONALLY VULNERABLE -->
+                <%- product %>
+
+              </span>
+
+            </p>
+
+          </div>
+
+          <div class="results-stats">
+
+            <div class="stat-card">
+
+              <span class="stat-card__label">
+                Results
+              </span>
+
+              <span class="stat-card__value">
+                <%= results.length %>
+              </span>
+
+            </div>
+
+            <div class="stat-card">
+
+              <span class="stat-card__label">
+                Inventory State
+              </span>
+
+              <span class="stat-card__value">
+                Stable
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="notice-box">
+
+          <h3>
+            Analytics Engine
+          </h3>
+
+          <p>
+            Internal analytics modules initialized successfully.
+          </p>
+
+        </div>
+
+        <div
+          id="debug-panel"
+          class="debug-panel hidden"
+        >
+
+          <h3>
+            Analyst Mode Enabled
+          </h3>
+
+          <p>
+            Additional reporting modules loaded.
+          </p>
+
+          <a
+            href="/reflected/internal/reporting/v2"
+            class="reporting-button"
+          >
+            Open Reporting Cluster
+          </a>
+
+        </div>
 
         <div class="product-grid">
 
-          <% results.forEach(function(p) { %>
+          <% results.forEach(function(item) { %>
 
             <div class="product-card">
 
               <div class="product-card__sku">
-                <%= p.sku %>
+                <%= item.sku %>
               </div>
 
               <div class="product-card__name">
-                <%= p.name %>
+                <%= item.name %>
               </div>
 
               <div class="product-card__cat">
-                <%= p.category %>
+                <%= item.category %>
               </div>
 
               <div class="product-card__price">
-                <%= p.price %>
+                $<%= item.price %>
               </div>
 
             </div>
 
-          <% }); %>
+          <% }) %>
 
         </div>
 
-      <% } else { %>
-
-        <p class="search-results__none">
-          No products found matching your search.
-        </p>
-
-      <% } %>
-
-      <a href="/reflected" class="btn btn--secondary">
-        ← New Search
-      </a>
+      </div>
 
     </div>
 
@@ -72,4 +181,5 @@
 
 </div>
 
-<%- include('../layout/footer') %>
+</body>
+</html>

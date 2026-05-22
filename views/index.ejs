@@ -1,27 +1,120 @@
 <%- include('layout/header') %>
+
 <div class="container">
-  <div class="page-header">
-    <h1 class="page-header__title">XSS Training Platform</h1>
-    <p class="page-header__sub">Select a lab to begin. All labs run in this isolated Docker container.</p>
-  </div>
-  <div class="lab-grid">
-    <% labs.forEach(function(lab) { %>
-    <div class="lab-card">
-      <div class="lab-card__header">
-        <span class="lab-card__id">Lab <%= lab.id %></span>
-        <span class="badge <%= lab.diffClass %>"><%= lab.difficulty %></span>
+
+  <div class="platform-shell">
+
+    <div class="platform-hero">
+
+      <div class="platform-badge">
+        Offensive Web Security Labs
       </div>
-      <h2 class="lab-card__title"><%= lab.name %></h2>
-      <p class="lab-card__subtitle"><%= lab.subtitle %></p>
-      <p class="lab-card__desc"><%= lab.description %></p>
-      <div class="lab-card__meta">
-        <div><strong>Vector:</strong> <%= lab.vector %></div>
-        <div><strong>Sink:</strong> <%= lab.sink %></div>
-        <div><strong>CWE:</strong> <%= lab.cwe %></div>
-      </div>
-      <a href="<%= lab.route %>" class="btn btn--primary">Launch Lab →</a>
+
+      <h1 class="platform-title">
+        Cross-Site Scripting Labs
+      </h1>
+
+      <p class="platform-description">
+
+        Enter isolated vulnerable applications,
+        discover client-side injection flaws,
+        and escalate through realistic exploitation flows.
+
+      </p>
+
     </div>
-    <% }); %>
+
+    <div class="labs-grid">
+
+      <!-- Reflected XSS -->
+
+      <div class="lab-card">
+
+        <div class="lab-card__difficulty">
+          Easy
+        </div>
+
+        <h2 class="lab-card__title">
+          Reflected XSS
+        </h2>
+
+        <p class="lab-card__description">
+
+          Investigate a vulnerable inventory analytics
+          platform and gain access to a restricted
+          reporting cluster.
+
+        </p>
+
+        <a
+          href="/reflected"
+          class="btn btn--primary"
+        >
+          Enter Lab
+        </a>
+
+      </div>
+
+      <!-- DOM XSS -->
+
+      <div class="lab-card">
+
+        <div class="lab-card__difficulty">
+          Easy
+        </div>
+
+        <h2 class="lab-card__title">
+          DOM XSS
+        </h2>
+
+        <p class="lab-card__description">
+
+          Analyze unsafe client-side rendering and
+          exploit DOM-based execution flows.
+
+        </p>
+
+        <a
+          href="/dom"
+          class="btn btn--secondary"
+        >
+          Enter Lab
+        </a>
+
+      </div>
+
+      <!-- Stored XSS -->
+
+      <div class="lab-card">
+
+        <div class="lab-card__difficulty">
+          Medium
+        </div>
+
+        <h2 class="lab-card__title">
+          Stored XSS
+        </h2>
+
+        <p class="lab-card__description">
+
+          Exploit persistent client-side payload execution
+          inside a multi-user discussion platform.
+
+        </p>
+
+        <a
+          href="/stored"
+          class="btn btn--secondary"
+        >
+          Enter Lab
+        </a>
+
+      </div>
+
+    </div>
+
   </div>
+
 </div>
+
 <%- include('layout/footer') %>

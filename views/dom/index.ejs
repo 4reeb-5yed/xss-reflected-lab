@@ -1,0 +1,113 @@
+<%- include('../layout/header') %>
+
+<link rel="stylesheet" href="/css/labs/dom.css">
+
+<div class="container">
+
+  <div class="lab-banner lab-banner--dom">
+    <span class="lab-banner__id">Lab 1.2</span>
+
+    <h1 class="lab-banner__title">
+      DOM-Based XSS — CorpNest Dashboard
+    </h1>
+
+    <p class="lab-banner__desc">
+      The URL hash is read by client-side JavaScript and written directly into the DOM using innerHTML.
+    </p>
+  </div>
+
+  <div class="app-frame">
+
+    <div class="corpnest">
+
+      <div class="corpnest__header">
+        <h2>🏢 CorpNest — Employee Dashboard</h2>
+
+        <p class="corpnest__tagline">
+          Your personalised workspace
+        </p>
+      </div>
+
+      <div class="welcome-banner">
+
+        <!-- DOM XSS TARGET -->
+        <div id="welcome-message" class="welcome-banner__message">
+          <!-- Filled dynamically by dom.js -->
+        </div>
+
+        <% if (!locals.noHashDefault) { %>
+
+          <p class="welcome-banner__hint" id="hash-hint">
+            Add a name to the URL:
+            <code>/dom#YourName</code>
+          </p>
+
+        <% } %>
+
+      </div>
+
+      <div class="dashboard-widgets">
+
+        <div class="widget">
+
+          <h3>📋 My Tasks</h3>
+
+          <ul>
+            <li>Q3 API performance review</li>
+            <li>Onboarding checklist update</li>
+            <li>Security training — XSS module</li>
+          </ul>
+
+        </div>
+
+        <div class="widget">
+
+          <h3>📅 Upcoming</h3>
+
+          <ul>
+            <li>All-hands meeting — Friday 3pm</li>
+            <li>Sprint planning — Monday 10am</li>
+            <li>Security awareness session — Wednesday</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="info-panel">
+
+    <h3>🎯 Objective</h3>
+
+    <p>
+      Inject JavaScript via the URL hash fragment and execute it entirely on the client side.
+    </p>
+
+    <h3>💡 Try these URLs</h3>
+
+    <code>
+      /dom#&lt;img src=x onerror=alert(document.cookie)&gt;
+    </code>
+
+    <br><br>
+
+    <code>
+      /dom#&lt;svg onload=alert(1)&gt;
+    </code>
+
+    <h3>🔑 Key Insight</h3>
+
+    <p>
+      Open DevTools → Network tab and notice the URL hash never reaches the server.
+    </p>
+
+  </div>
+
+</div>
+
+<script src="/js/labs/dom.js"></script>
+
+<%- include('../layout/footer') %>

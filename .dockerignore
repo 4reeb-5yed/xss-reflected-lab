@@ -1,0 +1,56 @@
+# ============================================================
+# .dockerignore
+# XSS Training Platform — Docker Build Exclusions
+#
+# Files and directories listed here are NOT copied into the
+# Docker image during the build context transfer.
+# This keeps the image small and build times fast.
+# ============================================================
+
+# ── Node dependencies ─────────────────────────────────────
+# node_modules is installed fresh inside the container by npm install.
+# Excluding host node_modules prevents platform-specific binaries
+# (built for Windows/macOS) from contaminating the Linux container.
+node_modules
+
+# ── Version control ───────────────────────────────────────
+.git
+.gitignore
+
+# ── OS / Editor artifacts ─────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode
+.idea
+*.log
+
+# ── Docker files themselves ───────────────────────────────
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ── Setup scripts ─────────────────────────────────────────
+setup.bat
+
+# ── Documentation ─────────────────────────────────────────
+# Keeps image lean — docs don't need to run on the server
+docs/
+*.md
+README.md
+
+# ── npm / lock files that already exist ───────────────────
+# package-lock.json is explicitly included (needed for reproducible install)
+# but listed here for awareness — we COPY it in the Dockerfile explicitly
+npm-debug.log*
+.npm
+
+# ── Development / test files ──────────────────────────────
+.env
+.env.*
+test/
+tests/
+*.test.js
+*.spec.js
+coverage/

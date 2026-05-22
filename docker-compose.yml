@@ -1,0 +1,65 @@
+# ============================================================
+# docker-compose.yml
+# XSS Training Platform — Docker Compose Service Orchestration
+# ============================================================
+
+services:
+
+  # ── XSS Training Platform ──────────────────────────────────
+  xss-lab:
+
+    # Build image from local Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Container name
+    container_name: xss-training-platform
+
+    # Expose local port
+    ports:
+      - "3000:3000"
+
+    # Restart policy
+    restart: on-failure
+
+    # Environment variables
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+
+    # IMPORTANT:
+    # Mount project source into container
+    # BUT preserve container node_modules
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+
+    # Healthcheck
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+    # Labels
+    labels:
+      - "com.hackosquad.platform=xss-training"
+      - "com.hackosquad.version=1.0.0"
+      - "com.hackosquad.purpose=educational-security-lab"
+
+# ── Networks ─────────────────────────────────────────────────
+networks:
+  default:
+    name: xss-lab-network

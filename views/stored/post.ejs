@@ -1,0 +1,136 @@
+```ejs
+<%- include('../layout/header') %>
+
+<div class="container">
+
+  <div class="lab-banner lab-banner--stored">
+    <span class="lab-banner__id">Lab 1.3</span>
+    <h1 class="lab-banner__title">Stored XSS — Post View</h1>
+  </div>
+
+  <% if (typeof query !== 'undefined' && query && query.submitted) { %>
+    <div class="alert alert--info">
+      ✅ Comment submitted. Your payload will execute on every page load.
+    </div>
+  <% } %>
+
+  <div class="app-frame">
+    <div class="devforum">
+
+      <a href="/stored" class="btn btn--secondary btn--sm">
+        ← Back to Forum
+      </a>
+
+      <div class="post-full">
+
+        <h2 class="post-full__title">
+          <%= post.title %>
+        </h2>
+
+        <div class="post-full__meta">
+          <span>@<%= post.author %></span>
+
+          <span>
+            <%= new Date(post.createdAt).toLocaleDateString() %>
+          </span>
+
+          <% post.tags.forEach(function(tag) { %>
+            <span class="tag">#<%= tag %></span>
+          <% }); %>
+        </div>
+
+        <div class="post-full__body">
+          <%= post.body %>
+        </div>
+
+      </div>
+
+      <div class="comments">
+
+        <h3 class="comments__title">
+          💬 Comments (<%= post.comments.length %>)
+        </h3>
+
+        <% if (post.comments.length === 0) { %>
+
+          <p class="comments__empty">
+            No comments yet. Be the first!
+          </p>
+
+        <% } %>
+
+        <% post.comments.forEach(function(comment) { %>
+
+          <div class="comment">
+
+            <div class="comment__meta">
+              <span class="comment__author">
+                @<%= comment.author %>
+              </span>
+
+              <span class="comment__date">
+                <%= new Date(comment.createdAt).toLocaleString() %>
+              </span>
+            </div>
+
+            <!-- INTENTIONALLY VULNERABLE -->
+            <div class="comment__body">
+              <%- comment.body %>
+            </div>
+
+          </div>
+
+        <% }); %>
+
+      </div>
+
+      <div class="comment-form">
+
+        <h3>Add a Comment</h3>
+
+        <form action="/stored/post/<%= post.id %>/comment" method="POST">
+
+          <div class="form-group">
+            <label for="author">Your Name:</label>
+
+            <input
+              type="text"
+              id="author"
+              name="author"
+              class="form-input"
+              placeholder="e.g. alice_dev"
+              value="lab_student"
+            >
+          </div>
+
+          <div class="form-group">
+
+            <label for="comment">
+              Comment (try a payload here):
+            </label>
+
+            <textarea
+              id="comment"
+              name="comment"
+              class="form-textarea"
+              rows="4"
+              placeholder="Type your comment or XSS payload here..."
+            ></textarea>
+
+          </div>
+
+          <button type="submit" class="btn btn--primary">
+            Submit Comment
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<%- include('../layout/footer') %>
+```

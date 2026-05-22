@@ -1,0 +1,26 @@
+<%- include('../layout/header') %>
+<div class="container">
+  <div class="lab-banner lab-banner--reflected">
+    <span class="lab-banner__id">Lab 1.1</span>
+    <h1 class="lab-banner__title">Reflected XSS — ShopSphere</h1>
+    <p class="lab-banner__desc">The search query is reflected into the HTML response without encoding.</p>
+  </div>
+  <div class="app-frame">
+    <div class="shopfront">
+      <h2>🛍️ ShopSphere Product Search</h2>
+      <p>Search our internal product catalogue:</p>
+      <form action="/reflected/search" method="GET" class="search-form">
+        <input type="text" name="q" class="search-input" placeholder="Search products..." autofocus>
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+    </div>
+  </div>
+  <div class="info-panel">
+    <h3>🎯 Objective</h3>
+    <p>Inject a JavaScript payload via the search bar that executes in the browser.</p>
+    <h3>💡 Try these payloads</h3>
+    <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br>
+    <code>&lt;img src=x onerror=alert(document.cookie)&gt;</code>
+  </div>
+</div>
+<%- include('../layout/footer') %>

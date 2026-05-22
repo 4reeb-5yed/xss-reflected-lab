@@ -1,0 +1,2 @@
+/* public/css/labs/dom.css — DOM Lab specific overrides */
+.welcome-banner { border-color: var(--lab2); }
